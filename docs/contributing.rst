@@ -36,6 +36,18 @@ Make sure ``pytest`` is installed and run
 
 from the source checkout. Tests should pass under Python 3.8 and newer.
 
+If your shell exports global compiler/linker flags (for example custom
+``CFLAGS``/``CPPFLAGS``/``LDFLAGS``), extension builds may pick incompatible
+headers/libraries. In that case, use the sanitized test wrapper:
+
+::
+
+    $ ./scripts/test-sanitized.sh --install
+    $ ./scripts/test-sanitized.sh
+
+The wrapper unsets common build-related environment variables before running
+``pip install -e .[test]`` and ``pytest``.
+
 In order to run benchmarks, type
 
 ::
